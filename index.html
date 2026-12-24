@@ -1,0 +1,151 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Sourabh Gunjikar — Research Software Developer working in computational biology, molecular visualization and applied AI.">
+<title>Sourabh Gunjikar | Research Software Developer</title>
+<style>
+:root {
+  color-scheme: dark;
+  --bg:#090b10; --panel:#11151e; --text:#f3f5f8;
+  --muted:#9ba5b5; --line:#252c38; --accent:#8ab4f8;
+}
+* { box-sizing:border-box; }
+body {
+  margin:0; background:var(--bg); color:var(--text);
+  font-family:Inter,system-ui,-apple-system,sans-serif;
+  line-height:1.7;
+}
+a { color:inherit; text-decoration:none; }
+.container { width:min(1060px,90%); margin:auto; }
+nav {
+  display:flex; justify-content:space-between; align-items:center;
+  padding:24px 0; border-bottom:1px solid var(--line);
+}
+.logo { font-weight:750; letter-spacing:.04em; }
+nav a { color:var(--muted); margin-left:22px; font-size:14px; }
+.hero { padding:105px 0 85px; }
+.eyebrow { color:var(--accent); letter-spacing:.16em; font-size:12px; }
+h1 { font-size:clamp(42px,7vw,76px); line-height:1.08; letter-spacing:-.05em; margin:20px 0; }
+h2 { font-size:30px; letter-spacing:-.03em; }
+.lead { color:var(--muted); max-width:680px; font-size:18px; }
+.actions { display:flex; gap:14px; margin-top:30px; flex-wrap:wrap; }
+.btn { padding:11px 19px; border:1px solid var(--line); border-radius:7px; }
+.primary { background:var(--text); color:#090b10; border-color:var(--text); }
+section { padding:60px 0; border-top:1px solid var(--line); }
+.section-note { color:var(--muted); }
+.grid { display:grid; grid-template-columns:repeat(2,1fr); gap:16px; margin-top:28px; }
+.card { background:var(--panel); border:1px solid var(--line); border-radius:12px; padding:24px; }
+.card h3 { margin:0 0 10px; }
+.card p { color:var(--muted); font-size:14px; }
+.card a { color:var(--accent); font-size:14px; }
+.tags { display:flex; flex-wrap:wrap; gap:10px; margin-top:22px; }
+.tag { border:1px solid var(--line); padding:7px 12px; border-radius:20px; color:var(--muted); font-size:13px; }
+footer { padding:30px 0; color:var(--muted); font-size:13px; }
+@media(max-width:650px) {
+ nav { align-items:flex-start; gap:12px; flex-direction:column; }
+ nav a { margin:0 14px 0 0; }
+ .hero { padding:70px 0; }
+ .grid { grid-template-columns:1fr; }
+}
+</style>
+</head>
+<body>
+<div class="container">
+<nav>
+  <a class="logo" href="#">SG. / SOURABH GUNJIKAR</a>
+  <div>
+    <a href="#projects">Projects</a>
+    <a href="#research">Research</a>
+    <a href="#about">About</a>
+    <a href="#contact">Contact</a>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="eyebrow">RESEARCH SOFTWARE · COMPUTATIONAL SCIENCE · AI</div>
+  <h1>Building at the<br>intersection of science<br>and technology.</h1>
+  <p class="lead">
+    I'm Sourabh Gunjikar, a Research Software Developer exploring
+    computational biology, molecular visualization, scientific
+    computing and applied artificial intelligence.
+  </p>
+  <div class="actions">
+    <a class="btn primary" href="#projects">Explore my work ↗</a>
+    <a class="btn" href="https://www.linkedin.com/in/sourabh-gunjikar1575/">Connect on LinkedIn ↗</a>
+  </div>
+</header>
+
+<section id="projects">
+  <div class="eyebrow">01 / SELECTED WORK</div>
+  <h2>Projects</h2>
+  <p class="section-note">Research ideas translated into software and computational tools.</p>
+  <div class="grid">
+    <article class="card">
+      <h3>MolArch</h3>
+      <p>Molecular visualization and protein–ligand interaction analysis, exploring GMA, NMA and MIC representations.</p>
+      <a href="https://github.com/smgunjikar/MolArch">Explore repository ↗</a>
+    </article>
+    <article class="card">
+      <h3>BAINP</h3>
+      <p>NeuroTwin and adaptive cognitive-intelligence research workflows, with a focus on AI reliability.</p>
+      <a href="https://github.com/smgunjikar/BAINP">Explore repository ↗</a>
+    </article>
+    <article class="card">
+      <h3>MARIA</h3>
+      <p>Research into autonomous data-execution security, sandboxing and self-healing software systems.</p>
+      <a href="https://github.com/smgunjikar/MARIA">Explore repository ↗</a>
+    </article>
+    <article class="card">
+      <h3>AlphaFold3 Decoded</h3>
+      <p>An educational codebase exploring computational approaches to protein structure prediction.</p>
+      <a href="https://github.com/smgunjikar/alphafold3">Explore repository ↗</a>
+    </article>
+  </div>
+</section>
+
+<section id="research">
+  <div class="eyebrow">02 / TECHNICAL INTERESTS</div>
+  <h2>Research & Technology</h2>
+  <p class="section-note">Areas I explore through software development and research.</p>
+  <div class="tags">
+    <span class="tag">Computational Biology</span>
+    <span class="tag">Bioinformatics</span>
+    <span class="tag">Molecular Visualization</span>
+    <span class="tag">Python</span>
+    <span class="tag">Scientific Computing</span>
+    <span class="tag">Applied AI</span>
+    <span class="tag">Machine Learning</span>
+    <span class="tag">Data Analysis</span>
+  </div>
+</section>
+
+<section id="about">
+  <div class="eyebrow">03 / ABOUT</div>
+  <h2>Science deserves better tools.</h2>
+  <p class="lead">
+    My interests span computational research, scientific software
+    architecture and intelligent systems. I value reproducibility,
+    transparent limitations, rigorous validation and practical
+    engineering.
+  </p>
+</section>
+
+<section id="contact">
+  <div class="eyebrow">04 / CONTACT</div>
+  <h2>Let's connect.</h2>
+  <p class="section-note">For research collaborations, software discussions and professional enquiries.</p>
+  <div class="actions">
+    <a class="btn primary" href="https://www.linkedin.com/in/sourabh-gunjikar1575/">LinkedIn ↗</a>
+    <a class="btn" href="https://github.com/smgunjikar">GitHub ↗</a>
+  </div>
+</section>
+
+<footer>
+  © 2026 Sourabh Gunjikar · Built for science and technology.
+</footer>
+</div>
+</body>
+</html>
