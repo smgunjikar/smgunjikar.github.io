@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://smgunjikar.github.io/sitemap.xml
