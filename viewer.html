@@ -1,4 +1,4 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; object-src 'none'; form-action 'none'; frame-src 'none'; connect-src 'none'; worker-src 'none'; img-src data:; script-src 'sha256-kfAGNHMW8dVak0A1M39h12XcMqzofbeOgwq5liMFYuM='; script-src-attr 'none'; style-src 'sha256-CMdBH80T409dK0sJcpC1O94y4qQmoq5wB5BzFwQxejg=' 'sha256-WjBaZ6HT3zshNTFW6Ro2waZTUGC0wLC6Kl/Jgjw5X6I='; style-src-attr 'none'; require-trusted-types-for 'script'; trusted-types 'none'; upgrade-insecure-requests"><meta name="referrer" content="no-referrer"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Molecular studio | Sourabh Gunjikar</title><meta name="description" content="Explore six interactive 3D molecular models. Inspect atoms, change representations and export a view."><style>
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; object-src 'none'; form-action 'none'; frame-src 'none'; connect-src 'none'; worker-src 'none'; img-src data:; script-src 'sha256-09S6yAV/Txb+jHp0yVTsYZEatFjG8t9sszBDMhM0kOk='; script-src-attr 'none'; style-src 'sha256-CMdBH80T409dK0sJcpC1O94y4qQmoq5wB5BzFwQxejg=' 'sha256-WjBaZ6HT3zshNTFW6Ro2waZTUGC0wLC6Kl/Jgjw5X6I='; style-src-attr 'none'; require-trusted-types-for 'script'; trusted-types 'none'; upgrade-insecure-requests"><meta name="referrer" content="no-referrer"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Molecular studio | Sourabh Gunjikar</title><meta name="description" content="Explore six interactive 3D molecular models. Inspect atoms, change representations and export a view."><style>
 *{box-sizing:border-box}
 :root{--ink:#122947;--blue:#164dc4;--line:#c9d5dc;--muted:#435973}
 body{margin:0;background:#fcfcf8;color:var(--ink);font:16px/1.6 "Segoe UI",Arial,sans-serif}
@@ -309,9 +309,11 @@ function render(exporting=false){
  const u=z*Math.cos(r)-x*Math.sin(r);
  return {e,i,x:x*Math.cos(r)+z*Math.sin(r),y:y*Math.cos(t)-u*Math.sin(t),z:y*Math.sin(t)+u*Math.cos(t),size:(mode===1?(e==='H'?.89:1.31):mode===2?.17:e==='H'?.31:.48)}
  });
- const extent=Math.max(...atoms.map(a=>Math.hypot(a.x,a.y,a.z)))+(mode===1?1:.4);
- const k=Math.min(W*.445,H*.345)/extent*zoom;
- projected=points.map(a=>({...a,x:W*.5+k*a.x,y:H*.52+k*a.y,z:k*a.z,R:k*a.size})).filter(visible);
+ const center=$('model').selectedIndex===0?.57:0;
+ const extent=Math.max(...points.map(a=>Math.hypot(atoms[a.i].x-center,atoms[a.i].y,atoms[a.i].z)+a.size));
+ for(const a of points){a.x-=center*Math.cos(r);a.y-=center*Math.sin(r)*Math.sin(t)}
+ const k=Math.min(W*.46,H*.395)/extent*zoom;
+ projected=points.map(a=>({...a,x:W*.5+k*a.x,y:H*.49+k*a.y,z:k*a.z,R:k*a.size})).filter(visible);
  if(!bitmap||bitmap.width!==W||bitmap.height!==H){bitmap=ctx.createImageData(W,H);depth=new Float32Array(W*H)}
  const pixels=bitmap.data;pixels.fill(0);depth.fill(-Infinity);
  function sphere(x,y,z,R,col){
@@ -329,7 +331,7 @@ function render(exporting=false){
  for(const a of projected)sphere(a.x,a.y,a.z,a.R,elements[a.e]);
  if(mode!==1)for(const [i,j] of edges){
  const a=projected.find(v=>v.i===i),b=projected.find(v=>v.i===j);if(!a||!b)continue;
- for(let n=0;n<=28;n++){let q=n/28;sphere(a.x+(b.x-a.x)*q,a.y+(b.y-a.y)*q,a.z+(b.z-a.z)*q,k*(mode===2?.13:.096),mode===2?elements[q<.5?a.e:b.e]:[0,135,159,185])}
+ for(let n=0;n<=55;n++){let q=n/55;sphere(a.x+(b.x-a.x)*q,a.y+(b.y-a.y)*q,a.z+(b.z-a.z)*q,k*(mode===2?.13:.096),mode===2?elements[q<.5?a.e:b.e]:[0,135,159,185])}
  }
  ctx.putImageData(bitmap,0,0);
  const size=Math.max(13,Math.round(W/46));
@@ -350,7 +352,7 @@ function play(on){
  function step(now){if(!playing)return;if(now-last>=33){rotate(Math.min(now-last,90)*.02,0);last=now}frame=requestAnimationFrame(step)}
  frame=requestAnimationFrame(step)
 }
-function reset(){play(false);angle=$('model').selectedIndex===5?0:22;tilt=-14;zoom=1;inspect(-1);render()}
+function reset(){play(false);angle=[-17,16,22,0,22,0][$('model').selectedIndex];tilt=$('model').selectedIndex===0?-32:-14;zoom=1;inspect(-1);render()}
 catalog.forEach(([name,formula],i)=>$('model').add(new Option(name+' · '+formula,i)));
 $('model').onchange=e=>build(+e.target.value);
 $('atom').onchange=e=>{inspect(+e.target.value);render()};
