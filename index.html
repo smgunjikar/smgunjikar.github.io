@@ -110,6 +110,64 @@ figure{width:min(100%,470px);margin:auto}
 h1{font-size:clamp(36px,10.3vw,60px)}
 figcaption{font-size:10px}
 }
+
+.icon{width:24px;height:24px;flex:none;color:var(--blue)}
+.nav-contact{background:var(--ink);color:white}
+.market,.controls,.channels{display:flex;flex-wrap:wrap;align-items:center;gap:12px}
+.market{margin-top:20px;font-size:15px}
+.market a,.market span{display:inline-flex;gap:7px;align-items:center;font-weight:600}
+.market b,.channels b{font:bold 17px Arial;color:#09654f}
+.market a+a,.market span+span{border-left:1px solid var(--line);padding-left:14px}
+.controls{margin-top:30px}
+button,summary{cursor:pointer;font-family:inherit}
+button{font:600 15px "Segoe UI",Arial,sans-serif;background:white;border:1px solid #a1b4c7;color:var(--ink);padding:0 16px;min-height:44px;border-radius:8px}
+button:hover,button[aria-pressed=true]{background:var(--ink);color:white}
+button:focus-visible,summary:focus-visible{outline:3px solid #b54311;outline-offset:3px}
+[hidden]{display:none!important}
+.controls output{font:14px monospace;color:var(--blue)}
+#mode{margin-left:auto}
+.project-grid{margin-top:22px;touch-action:pan-y pinch-zoom}
+.slides{grid-template-columns:1fr}
+.slides .project-card{display:grid;grid-template-columns:50% 1fr;grid-template-rows:auto 1fr auto}
+.slides .project-top{grid-row:1/4;overflow:hidden}
+.slides svg{height:100%;width:100%}
+.slides h3{margin-top:40px}
+.slides .project-bottom{margin-bottom:15px}
+.services{border-bottom:1px solid var(--line)}
+details{border-top:1px solid var(--line)}
+summary{list-style:none;display:flex;align-items:center;gap:16px;padding:24px 0;font-size:20px;font-weight:600}
+summary::-webkit-details-marker{display:none}
+summary:after{content:"+";margin-left:auto;color:var(--blue)}
+details[open] summary:after{content:"−"}
+details p{padding:0 15px 24px 40px}
+details a{color:var(--blue);display:block;margin-top:10px;font-weight:600}
+.channels{flex-direction:column;align-items:stretch;min-width:min(290px,100%)}
+.channels .button{background:white;color:var(--ink);border-color:#9eb4cb;justify-content:space-between}
+.channels .button:hover{color:white;background:var(--ink)}
+.channels .button:hover b{color:white}
+figure{position:relative}
+#motion{position:absolute;right:0;top:0;z-index:1;border-radius:50%;width:44px;padding:0}
+@media(prefers-reduced-motion:no-preference){
+html{scroll-behavior:smooth}
+figure svg>g:nth-of-type(2){transform-origin:250px 220px;animation:turn 55s linear infinite}
+figure.paused svg>g:nth-of-type(2){animation-play-state:paused}
+@keyframes turn{to{transform:rotate(360deg)}}
+@keyframes enter{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.hero-grid>div,.slides article,details[open] p{animation:enter .45s ease-out}
+.project-card,.button,button,.project-top svg{transition:transform .35s,background .2s,box-shadow .3s}
+.project-card:hover svg{transform:scale(1.05)}
+.button:hover{transform:translateY(-2px)}
+}
+@media(max-width:760px){
+.slides .project-card{display:flex}
+.slides h3{margin-top:24px}
+.nav{flex-direction:column}
+.nav-links{gap:10px;flex-wrap:wrap;justify-content:center}
+.nav-contact{background:none;color:var(--blue)}
+.controls{gap:6px}
+button{padding:0 12px}
+summary{font-size:18px}
+}
 </style>
 </head>
 <body>
@@ -122,9 +180,9 @@ figcaption{font-size:10px}
       </a>
       <nav class="nav-links" aria-label="Main navigation">
         <a href="#projects">Projects</a>
-        <a href="#research">Research</a>
+        <a href="#services">Services</a><a href="#research">Research</a>
         <a href="#about">About</a>
-        <a class="nav-contact" href="#contact">Let's connect ↗</a>
+        <a class="nav-contact" href="#contact">Hire me ↓</a>
       </nav>
     </div>
   </header>
@@ -142,10 +200,9 @@ figcaption{font-size:10px}
           </p>
           <div class="hero-actions">
             <a class="button button-primary" href="#projects">Explore projects <span class="arrow">↓</span></a>
-            <a class="button button-secondary" href="https://www.linkedin.com/in/sourabh-gunjikar1575/" target="_blank" rel="noopener noreferrer">Connect on LinkedIn <span class="arrow">↗</span></a>
-          </div>
-          </div>
-<figure><svg viewBox="0 -25 500 490" aria-hidden="true" fill="none">
+            <a class="button button-secondary" href="#contact">Discuss a project ↗</a>
+          </div><div class="market"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M3 7h18v14H3zM8 7V3h8v4M3 12q9 5 18 0"/></svg><a href="#contact">Freelance work via Fiverr &amp; Upwork ↓</a></div></div>
+<figure><button hidden id="motion" aria-label="Pause animation">Ⅱ</button><svg viewBox="-25 -55 550 550" aria-hidden="true" fill="none">
 <defs><path id="fold" d="M250 12 C430 12 382 418 109 418 C-100 418 118 102 395 204 C573 270 460 507 263 397 C68 288 121 12 250 12Z"/><linearGradient id="ink" x2="1" y2=".4"><stop stop-color="#0b9697"/><stop offset=".52" stop-color="#184ecd"/><stop offset="1" stop-color="#132e68"/></linearGradient></defs>
 <g stroke="#97b5cd" stroke-width=".7"><circle cx="250" cy="220" r="222" stroke-dasharray="3 5"/><circle cx="250" cy="220" r="173"/><path d="M0 220H500 M250 -20V455" stroke-dasharray="2 6"/></g>
 <g stroke="url(#ink)" stroke-width="1.15"><use href="#fold" transform="translate(250 220) rotate(-24) scale(1.000 0.850) translate(-250 -220)"/><use href="#fold" transform="translate(250 220) rotate(-23.25) scale(0.995 0.852) translate(-250 -220)"/><use href="#fold" transform="translate(250 220) rotate(-22.5) scale(0.990 0.854) translate(-250 -220)"/><use href="#fold" transform="translate(250 220) rotate(-21.75) scale(0.985 0.856) translate(-250 -220)"/><use href="#fold" transform="translate(250 220) rotate(-21) scale(0.980 0.858) translate(-250 -220)"/><use href="#fold" transform="translate(250 220) rotate(-20.25) scale(0.975 0.860) translate(-250 -220)"/><use href="#fold" transform="translate(250 220) rotate(-19.5) scale(0.970 0.862) translate(-250 -220)"/><use href="#fold" transform="translate(250 220) rotate(-18.75) scale(0.965 0.864) translate(-250 -220)"/><use href="#fold" transform="translate(250 220) rotate(-18) scale(0.960 0.866) translate(-250 -220)"/><use href="#fold" transform="translate(250 220) rotate(-17.25) scale(0.955 0.868) translate(-250 -220)"/><use href="#fold" transform="translate(250 220) rotate(-16.5) scale(0.950 0.870) translate(-250 -220)"/><use href="#fold" transform="translate(250 220) rotate(-15.75) scale(0.945 0.872) translate(-250 -220)"/><use href="#fold" transform="translate(250 220) rotate(-15) scale(0.940 0.874) translate(-250 -220)"/><use href="#fold" transform="translate(250 220) rotate(-14.25) scale(0.935 0.876) translate(-250 -220)"/><use href="#fold" transform="translate(250 220) rotate(-13.5) scale(0.930 0.878) translate(-250 -220)"/><use href="#fold" transform="translate(250 220) rotate(-12.75) scale(0.925 0.880) translate(-250 -220)"/><use href="#fold" transform="translate(250 220) rotate(-12) scale(0.920 0.882) translate(-250 -220)"/><use href="#fold" transform="translate(250 220) rotate(-11.25) scale(0.915 0.884) translate(-250 -220)"/><use href="#fold" transform="translate(250 220) rotate(-10.5) scale(0.910 0.886) translate(-250 -220)"/><use href="#fold" transform="translate(250 220) rotate(-9.75) scale(0.905 0.888) translate(-250 -220)"/><use href="#fold" transform="translate(250 220) rotate(-9) scale(0.900 0.890) translate(-250 -220)"/><use href="#fold" transform="translate(250 220) rotate(-8.25) scale(0.895 0.892) translate(-250 -220)"/><use href="#fold" transform="translate(250 220) rotate(-7.5) scale(0.890 0.894) translate(-250 -220)"/><use href="#fold" transform="translate(250 220) rotate(-6.75) scale(0.885 0.896) translate(-250 -220)"/><use href="#fold" transform="translate(250 220) rotate(-6) scale(0.880 0.898) translate(-250 -220)"/><use href="#fold" transform="translate(250 220) rotate(-5.25) scale(0.875 0.900) translate(-250 -220)"/><use href="#fold" transform="translate(250 220) rotate(-4.5) scale(0.870 0.902) translate(-250 -220)"/><use href="#fold" transform="translate(250 220) rotate(-3.75) scale(0.865 0.904) translate(-250 -220)"/><use href="#fold" transform="translate(250 220) rotate(-3) scale(0.860 0.906) translate(-250 -220)"/><use href="#fold" transform="translate(250 220) rotate(-2.25) scale(0.855 0.908) translate(-250 -220)"/><use href="#fold" transform="translate(250 220) rotate(-1.5) scale(0.850 0.910) translate(-250 -220)"/><use href="#fold" transform="translate(250 220) rotate(-0.75) scale(0.845 0.912) translate(-250 -220)"/><use href="#fold" transform="translate(250 220) rotate(0) scale(0.840 0.914) translate(-250 -220)"/><use href="#fold" transform="translate(250 220) rotate(0.75) scale(0.835 0.916) translate(-250 -220)"/><use href="#fold" transform="translate(250 220) rotate(1.5) scale(0.830 0.918) translate(-250 -220)"/><use href="#fold" transform="translate(250 220) rotate(2.25) scale(0.825 0.920) translate(-250 -220)"/><use href="#fold" transform="translate(250 220) rotate(3) scale(0.820 0.922) translate(-250 -220)"/><use href="#fold" transform="translate(250 220) rotate(3.75) scale(0.815 0.924) translate(-250 -220)"/><use href="#fold" transform="translate(250 220) rotate(4.5) scale(0.810 0.926) translate(-250 -220)"/><use href="#fold" transform="translate(250 220) rotate(5.25) scale(0.805 0.928) translate(-250 -220)"/><use href="#fold" transform="translate(250 220) rotate(6) scale(0.800 0.930) translate(-250 -220)"/><use href="#fold" transform="translate(250 220) rotate(6.75) scale(0.795 0.932) translate(-250 -220)"/><use href="#fold" transform="translate(250 220) rotate(7.5) scale(0.790 0.934) translate(-250 -220)"/><use href="#fold" transform="translate(250 220) rotate(8.25) scale(0.785 0.936) translate(-250 -220)"/><use href="#fold" transform="translate(250 220) rotate(9) scale(0.780 0.938) translate(-250 -220)"/><use href="#fold" transform="translate(250 220) rotate(9.75) scale(0.775 0.940) translate(-250 -220)"/><use href="#fold" transform="translate(250 220) rotate(10.5) scale(0.770 0.942) translate(-250 -220)"/><use href="#fold" transform="translate(250 220) rotate(11.25) scale(0.765 0.944) translate(-250 -220)"/><use href="#fold" transform="translate(250 220) rotate(12) scale(0.760 0.946) translate(-250 -220)"/><use href="#fold" transform="translate(250 220) rotate(12.75) scale(0.755 0.948) translate(-250 -220)"/><use href="#fold" transform="translate(250 220) rotate(13.5) scale(0.750 0.950) translate(-250 -220)"/><use href="#fold" transform="translate(250 220) rotate(14.25) scale(0.745 0.952) translate(-250 -220)"/><use href="#fold" transform="translate(250 220) rotate(15) scale(0.740 0.954) translate(-250 -220)"/><use href="#fold" transform="translate(250 220) rotate(15.75) scale(0.735 0.956) translate(-250 -220)"/><use href="#fold" transform="translate(250 220) rotate(16.5) scale(0.730 0.958) translate(-250 -220)"/><use href="#fold" transform="translate(250 220) rotate(17.25) scale(0.725 0.960) translate(-250 -220)"/><use href="#fold" transform="translate(250 220) rotate(18) scale(0.720 0.962) translate(-250 -220)"/><use href="#fold" transform="translate(250 220) rotate(18.75) scale(0.715 0.964) translate(-250 -220)"/><use href="#fold" transform="translate(250 220) rotate(19.5) scale(0.710 0.966) translate(-250 -220)"/><use href="#fold" transform="translate(250 220) rotate(20.25) scale(0.705 0.968) translate(-250 -220)"/><use href="#fold" transform="translate(250 220) rotate(21) scale(0.700 0.970) translate(-250 -220)"/><use href="#fold" transform="translate(250 220) rotate(21.75) scale(0.695 0.972) translate(-250 -220)"/><use href="#fold" transform="translate(250 220) rotate(22.5) scale(0.690 0.974) translate(-250 -220)"/><use href="#fold" transform="translate(250 220) rotate(23.25) scale(0.685 0.976) translate(-250 -220)"/><use href="#fold" transform="translate(250 220) rotate(24) scale(0.680 0.978) translate(-250 -220)"/></g>
@@ -159,7 +216,7 @@ figcaption{font-size:10px}
           <div><div class="section-index">01 / Selected work</div><h2>Projects & explorations</h2></div>
           <p class="section-intro">A selection of software and research projects across molecular science, adaptive intelligence and computational systems.</p>
         </div>
-        <div class="project-grid">
+        <div class="controls" hidden><button class="step" id="prev" aria-label="Previous project">←</button><output id="counter" aria-live="polite"></output><button class="step" id="next" aria-label="Next project">→</button><button id="mode">View all</button></div><div class="project-grid">
           <article class="project-card">
             <div class="project-top">
               <span class="project-number">PROJECT / 01</span>
@@ -203,7 +260,7 @@ figcaption{font-size:10px}
       </div>
     </section>
 
-    <section class="section research-section" id="research">
+    <section class="section services" id="services"><div class="shell about-grid"><div><div class="section-index">Services</div><h2>How I can help</h2><p style="margin-top:20px">Choose a service to see what we could build together.</p></div><div><details open><summary><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M3 6l5-3 5 3v6l-5 3-5-3zM13 12l5-3 5 3v6l-5 3-5-3z"/></svg>Computational biology</summary><p>Explore molecular structures and protein–ligand interactions with Python tools. I can help turn your analysis steps into a repeatable workflow.<a href="https://github.com/smgunjikar/MolArch">Explore MolArch ↗</a></p></details><details ><summary><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M3 3v18h18M6 15l5-6 4 4 6-8M17 5h4v4"/></svg>Scientific visualization</summary><p>Make complex scientific data easier to inspect with interactive views of molecular geometry, motion and relationships.<a href="https://github.com/smgunjikar/MolArch">Explore MolArch ↗</a></p></details><details ><summary><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M7 6l-5 6 5 6M17 6l5 6-5 6M14 3l-4 18"/></svg>AI and research software</summary><p>Prototype a research tool, define checks for its outputs and document where human review is needed.<a href="https://github.com/smgunjikar/BAINP">Explore BAINP ↗</a></p></details></div></div></section><section class="section research-section" id="research">
       <div class="shell">
         <div class="section-index">02 / Areas of focus</div>
         <h2>Where science meets software</h2>
@@ -240,9 +297,9 @@ figcaption{font-size:10px}
         <div>
           <div class="section-index">04 / Contact</div>
           <h2>Have a research or software idea?</h2>
-          <p>For collaborations, technical discussions and professional enquiries.</p>
+          <p>For collaborations, technical discussions and professional enquiries. Share your goals, timeline and expected deliverables. Contact me on LinkedIn for my Fiverr or Upwork profile.</p>
         </div>
-        <a class="button" href="https://www.linkedin.com/in/sourabh-gunjikar1575/" target="_blank" rel="noopener noreferrer">Connect on LinkedIn <span class="arrow">↗</span></a>
+        <div class="channels"><a class="button" href="https://www.linkedin.com/in/sourabh-gunjikar1575/" target="_blank" rel="noopener noreferrer">Connect on LinkedIn <span class="arrow">↗</span></a></div>
       </div>
     </section>
   </main>
@@ -256,5 +313,51 @@ figcaption{font-size:10px}
       </div>
     </div>
   </footer>
-</body>
+<script>
+const grid=document.querySelector('.project-grid');
+const cards=[...grid.children];
+const mode=document.querySelector('#mode');
+const statusLine=document.querySelector('#counter');
+let current=0, slides=true;
+function render(step=0){
+ current=(current+step+cards.length)%cards.length;
+ grid.classList.toggle('slides',slides);
+ cards.forEach((card,i)=>card.hidden=slides&&current!==i);
+ statusLine.textContent=slides?(current+1)+' / '+cards.length:'All projects';
+ statusLine.setAttribute('aria-label',slides?cards[current].querySelector('h3').textContent:'All projects');
+ mode.textContent=slides?'View all':'Slideshow';
+ document.querySelectorAll('.step').forEach(b=>b.hidden=!slides);
+}
+document.querySelector('.controls').hidden=false;
+document.querySelector('#prev').onclick=()=>render(-1);
+document.querySelector('#next').onclick=()=>render(1);
+mode.onclick=()=>{slides=!slides;render()};
+document.querySelector('#projects').onkeydown=e=>{
+ if(slides&&['ArrowRight','ArrowLeft'].includes(e.key)){
+ const moveFocus=grid.contains(document.activeElement);
+ render(e.key==='ArrowRight'?1:-1);
+ if(moveFocus)cards[current].querySelector('a').focus();
+ }
+};
+let start;
+grid.ontouchstart=e=>start=e.touches.length===1?e.touches[0]:null;
+grid.ontouchend=e=>{
+ if(!start||!slides)return;
+ const end=e.changedTouches[0],dx=end.clientX-start.clientX;
+ if(Math.abs(dx)>55&&Math.abs(dx)>Math.abs(end.clientY-start.clientY)){
+ if(e.cancelable)e.preventDefault();
+ render(dx<0?1:-1);
+ }
+ start=null;
+};
+render();
+const motion=document.querySelector('#motion'),reduce=matchMedia('(prefers-reduced-motion: reduce)');
+function sync(){motion.hidden=reduce.matches}
+reduce.addEventListener('change',sync);sync();
+motion.onclick=()=>{
+ const paused=motion.parentElement.classList.toggle('paused');
+ motion.textContent=paused?'▶':'Ⅱ';
+ motion.setAttribute('aria-label',paused?'Play animation':'Pause animation');
+};
+</script></body>
 </html>
