@@ -1,4 +1,4 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; object-src 'none'; form-action 'none'; frame-src 'none'; connect-src 'none'; worker-src 'none'; img-src data:; script-src 'sha256-FeK4LDIrwQoFSSLqdzrTccvjLTBWynFs34R61RUTkLM='; script-src-attr 'none'; style-src 'sha256-CMdBH80T409dK0sJcpC1O94y4qQmoq5wB5BzFwQxejg='; style-src-attr 'none'; require-trusted-types-for 'script'; trusted-types 'none'; upgrade-insecure-requests"><meta name="referrer" content="no-referrer"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Molecular playground | Sourabh Gunjikar</title><meta name="description" content="Compare the geometry of two hydrocarbons. Rotate each structure to see how the hydrogen atoms sit around carbon."><style>
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; object-src 'none'; form-action 'none'; frame-src 'none'; connect-src 'none'; worker-src 'none'; img-src data:; script-src 'sha256-kfAGNHMW8dVak0A1M39h12XcMqzofbeOgwq5liMFYuM='; script-src-attr 'none'; style-src 'sha256-CMdBH80T409dK0sJcpC1O94y4qQmoq5wB5BzFwQxejg=' 'sha256-WjBaZ6HT3zshNTFW6Ro2waZTUGC0wLC6Kl/Jgjw5X6I='; style-src-attr 'none'; require-trusted-types-for 'script'; trusted-types 'none'; upgrade-insecure-requests"><meta name="referrer" content="no-referrer"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Molecular studio | Sourabh Gunjikar</title><meta name="description" content="Explore six interactive 3D molecular models. Inspect atoms, change representations and export a view."><style>
 *{box-sizing:border-box}
 :root{--ink:#122947;--blue:#164dc4;--line:#c9d5dc;--muted:#435973}
 body{margin:0;background:#fcfcf8;color:var(--ink);font:16px/1.6 "Segoe UI",Arial,sans-serif}
@@ -152,7 +152,55 @@ canvas{touch-action:none;cursor:grab;max-width:780px;margin:auto}
 .tools input,select{display:block;min-height:38px;accent-color:#164dc4;font:inherit;color:var(--ink)}
 .tools input{width:124px}
 select{border-radius:6px;border:1px solid #a0b5ca;background:white;padding:5px}
-@media(max-width:600px){.tools{gap:10px}.tools input{width:110px}.tools label:first-child{width:100%}.tools select{width:100%}}</style></head><body><a class="skip" href="#content">Skip to content</a><header class="site-header">
+@media(max-width:600px){.tools{gap:10px}.tools input{width:110px}.tools label:first-child{width:100%}.tools select{width:100%}}</style><style>
+body{background:#f4f7fa}
+.site-header{background:white;border-bottom:1px solid var(--line)}
+#content{width:min(94%,1480px);margin:0 auto;padding:32px 0 50px}
+.site-header .shell{width:min(94%,1480px)}
+.intro,.row,.commands,.legend,.readout,.dock{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.intro,.row,.readout{justify-content:space-between}
+.intro{margin-bottom:24px}
+h1{font-size:clamp(38px,4vw,58px);margin:8px 0 0}
+h1 em{color:#164dc4}
+.work{display:grid;grid-template-columns:minmax(0,1fr) 335px;border:1px solid #c5d4e2;border-radius:20px;background:white;overflow:hidden;box-shadow:0 18px 52px #2349760d}
+.stage{position:relative;background:radial-gradient(ellipse at center,#fcffff,#e4effa);min-height:620px;overflow:hidden}
+.stage canvas{position:absolute;inset:0;width:100%;height:100%;border:none;border-radius:0;max-width:none;cursor:grab;touch-action:none}
+.stage canvas:active{cursor:grabbing}
+.corner,.dock,.legend,.hint{position:absolute}
+.corner{top:23px;left:26px;pointer-events:none}
+.corner strong{font:normal 32px Georgia;letter-spacing:-1px}
+.corner span{font:14px monospace;color:#345377;display:block}
+.legend{right:22px;top:29px;font-size:13px;background:#ffffffac;border-radius:24px;padding:6px 14px;pointer-events:none}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:50%;vertical-align:middle;margin-right:5px;background:#1957b7}
+.legend .H{background:white;border:1px solid #8197ad}
+.legend .O{background:#da3929}.legend .N{background:#018179}
+.dock{bottom:22px;left:50%;transform:translateX(-50%);flex-wrap:nowrap;gap:5px;padding:5px;border:1px solid #cddbe8;border-radius:16px;background:#fffffff5;box-shadow:0 6px 18px #12294712}
+.dock button{border:0;white-space:nowrap;padding:0 13px;background:transparent;display:flex;align-items:center;gap:7px}
+.dock button:hover,.commands button:hover{background:#e0ecff;color:#143474}
+button svg{height:19px;width:19px}
+.hint{bottom:85px;left:0;width:100%;text-align:center;color:#45607c;font-size:13px;pointer-events:none}
+aside{border-left:1px solid var(--line);padding:23px;display:flex;flex-direction:column;gap:16px}
+aside label,aside legend,.readout{font-size:14px;font-weight:600}
+aside select{width:100%;margin-top:6px;padding:11px;background:#f8fafc;border-radius:9px}
+aside p{font-size:15px;line-height:1.5}
+fieldset{border:none;margin:0;padding:0;min-width:0}
+legend{padding:0 0 7px}
+.choices{display:flex;gap:4px;background:#edf2f7;padding:4px;border-radius:10px}
+.choices button{padding:0 6px;font-size:13px;flex:1;border:0;background:transparent;min-height:40px;color:#253f61}
+.choices button[aria-pressed=true],#spin[aria-pressed=true],.commands .primary{background:var(--blue);color:white}
+input[type=range]{width:100%;accent-color:#164dc4;display:block;height:24px;margin:2px 0}
+input[type=checkbox]{accent-color:#164dc4;width:17px;height:17px;vertical-align:middle}
+output{color:#1855ab;font:13px monospace}
+.readout{border-block:1px solid var(--line);padding:11px 0;color:#35506e}
+.commands button{display:flex;align-items:center;gap:9px}
+#inspect{background:#f0f6fb;padding:12px;border-radius:10px;font-size:14px;color:#213d60}
+.note{margin:20px 0;color:#475e74;font-size:14px;max-width:92ch}
+#content .more{border-top:1px solid var(--line);padding:18px 0}
+.stage:fullscreen{width:100vw;height:100vh;min-height:0}
+canvas:focus-visible{outline:3px solid #c75b21;outline-offset:-5px}
+@media(max-width:900px){.work{grid-template-columns:1fr}.stage{min-height:0;height:clamp(410px,64vh,610px)}aside{border-left:0;border-top:1px solid var(--line);padding:18px}.intro{gap:18px}#content{padding-top:22px}}
+@media(max-width:560px){.corner{left:14px;top:12px}.corner strong{font-size:24px}.legend{top:65px;left:9px;right:auto;padding:3px 8px;font-size:12px}.dock{bottom:10px}.dock button{padding:0 9px}.hint{bottom:70px;font-size:12px}.commands button{font-size:14px}.dock .txt{display:none}.stage{height:430px}.intro{margin-bottom:14px}.work{border-radius:14px}}
+</style></head><body><a class="skip" href="#content">Skip to content</a><header class="site-header">
     <div class="shell nav">
       <a class="brand" href="index.html" aria-label="Sourabh Gunjikar home">
         <span class="brand-mark">SG</span>
@@ -167,50 +215,169 @@ select{border-radius:6px;border:1px solid #a0b5ca;background:white;padding:5px}
     </div>
   </header>
 
-  <main id="content" class="shell story"><div class="section-index">Interactive lab / 01</div><h1>Molecular playground</h1><p>Compare the geometry of two hydrocarbons. Rotate each structure to see how the hydrogen atoms sit around carbon.</p><div class="lab">
-<canvas width="1400" height="840" aria-label="Rotatable ball-and-stick model. Dark blue spheres represent carbon and pale spheres represent hydrogen. Use the sliders below to change the view."></canvas>
-<div class="tools">
-<label>Structure<select id="model"><option>Ethane · C₂H₆</option><option>Methane · CH₄</option></select></label>
-<label>Rotate<input type="range" id="yaw" min="-180" max="180" value="16"></label>
-<label>Tilt<input type="range" id="pitch" min="-90" max="90" value="16"></label>
-<label>Zoom<input type="range" id="zoom" min="65" max="125" value="100"></label>
-<button id="reset">Reset</button></div></div>
-<p>Drag to rotate or use the sliders. Blue spheres represent carbon and white spheres represent hydrogen. This standalone demonstration uses idealized tetrahedral geometry and illustrative sizes. It is independent of MolArch.</p>
+  
+<main id="content">
+<div class="intro"><div><div class="section-index">Interactive lab / 01</div><h1>Molecular <em>studio</em></h1></div>
+<div class="commands"><button id="reset">Reset view</button><button id="save" class="primary"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5"/></svg>Save PNG</button></div></div>
+<div class="work"><div class="stage" id="scene">
+<canvas tabindex="0" aria-label="3D molecular model. Use arrow keys to rotate and plus or minus to zoom. Select an atom using the inspector below."></canvas>
+<div class="corner"><strong id="name"></strong><span id="formula"></span></div>
+<div class="legend" id="key"></div>
+<div class="hint">Drag to rotate · Select an atom to inspect</div>
+<div class="dock"><button id="spin" aria-pressed="false">▷ Rotate</button><button id="minus" aria-label="Zoom out">−</button><button id="plus" aria-label="Zoom in">+</button><button id="expand" aria-label="Toggle fullscreen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 10V4h6m4 0h6v6m0 4v6h-6m-4 0H4v-6"/></svg><span class="txt">Fullscreen</span></button></div>
+</div>
+<aside aria-label="Model controls">
+<label>Structure<select id="model"></select></label>
+<div class="readout" id="counts"></div>
+<p id="description"></p>
+<fieldset><legend>Representation</legend><div class="choices"><button aria-pressed="true">Ball &amp; stick</button><button aria-pressed="false">Space fill</button><button aria-pressed="false">Sticks</button></div></fieldset>
+<div class="row"><label><input type="checkbox" id="labels"> Labels</label><label><input type="checkbox" id="hydrogen" checked> Hydrogens</label></div>
+<div><label class="row" for="yaw">Rotation <output></output></label><input type="range" id="yaw" min="-180" max="180">
+<label class="row" for="pitch">Tilt <output></output></label><input type="range" id="pitch" min="-90" max="90">
+<label class="row" for="zoom">Zoom <output></output></label><input type="range" id="zoom" min="45" max="185"></div>
+<label>Atom inspector<select id="atom"></select></label>
+<p id="inspect" aria-live="polite"></p>
+</aside></div>
+<p class="note">These idealized models illustrate connectivity and shape. Atom sizes and bond lengths are illustrative. Space fill uses approximate relative sizes. This independent teaching demo runs locally in your browser and does not use MolArch or experimental coordinates.</p>
+<noscript>This interactive demonstration needs JavaScript. The case studies and service pages remain available below.</noscript>
 <script>
-const canvas=document.querySelector('canvas'),ctx=canvas.getContext('2d'),[model,yaw,pitch,zoom]=document.querySelectorAll('select,input');
+'use strict';
+const $=id=>document.getElementById(id),canvas=document.querySelector('canvas'),ctx=canvas.getContext('2d');
+const elements={C:['Carbon',35,99,197],H:['Hydrogen',224,239,255],O:['Oxygen',222,59,40],N:['Nitrogen',13,142,133]};
+const catalog=[
+['Ethanol','C₂H₆O','Follow the two-carbon chain to the red oxygen. The oxygen and its attached hydrogen form the hydroxyl group.'],
+['Ethane','C₂H₆','Look along the carbon–carbon bond to see the staggered arrangement of the six hydrogens.'],
+['Methane','CH₄','Four hydrogen atoms surround a central carbon in a tetrahedral arrangement.'],
+['Water','H₂O','The two hydrogen atoms form a bent shape around oxygen. Rotate the model to see how perspective changes the apparent angle.'],
+['Ammonia','NH₃','Three hydrogen atoms form a triangular base with nitrogen above the plane.'],
+['Benzene','C₆H₆','The six carbons form a planar ring. The simple connectors show neighbors only. The delocalized electrons are omitted.']
+];
+const sliders=['yaw','pitch','zoom'].map($),choices=[...document.querySelectorAll('.choices button')];
+let atoms=[],edges=[],projected=[],mode=0,angle=0,tilt=0,zoom=1,selected=-1,playing=false,frame,last;
 const rad=Math.PI/180;
-function draw(){
- const eth=model.selectedIndex===0,a=yaw.value*rad,b=pitch.value*rad,k=zoom.value*1.52;
- const atoms=[],parts=[];
- function add(x,y,z,c,parent){
- const t=z*Math.cos(a)-x*Math.sin(a);
- const point={x:700+k*(x*Math.cos(a)+z*Math.sin(a)),y:420+k*(y*Math.cos(b)-t*Math.sin(b)),z:t*Math.cos(b)+y*Math.sin(b),r:k*(c?.45:.29),c};
- atoms.push(point);parts.push(point);
- if(parent!==undefined){
- const p=atoms[parent];
- for(let i=0;i<=60;i++){let u=.26+.55*i/60;parts.push({x:p.x+(point.x-p.x)*u,y:p.y+(point.y-p.y)*u,z:p.z+(point.z-p.z)*u,r:k*.09,bond:true})}
+function build(m){
+ atoms=[];edges=[];
+ function add(e,x,y,z,parent){
+ const i=atoms.push({e,x,y,z})-1;
+ if(parent!==undefined)edges.push([parent,i]);return i
  }
+ if(m<2){
+ add('C',-.77,0,0);add('C',.77,0,0,0);
+ for(let j=0;j<2;j++)for(let i=0;i<3;i++){
+ const t=(i*120+j*60+18)*rad,s=j?1:-1,o=m===0&&j===1&&i===2,L=o?1.43:1.09;
+ const x=s*(.77+L/3),y=Math.cos(t)*Math.sqrt(8)/3*L,z=Math.sin(t)*Math.sqrt(8)/3*L;
+ const k=add(o?'O':'H',x,y,z,j);
+ if(o)add('H',x+.96,y,z,k);
  }
- if(eth){add(-.71,0,0,true);add(.71,0,0,true,0)}
- else{add(0,0,0,true);add(-1,0,0,false,0)}
- for(let j=0;j<(eth?2:1);j++)for(let i=0;i<3;i++){
- const s=eth&&!j?-1:1,t=(120*i+60*j)*rad;
- add(s*((eth?.71:0)+1/3),Math.cos(t)*Math.sqrt(8)/3,Math.sin(t)*Math.sqrt(8)/3,false,j)
+ }else if(m===2){
+ add('C',0,0,0);
+ for(let a of [-1,1])for(let b of [-1,1])add('H',a*.63,b*.63,a*b*.63,0)
+ }else if(m===3){
+ add('O',0,-.295,0);for(let s of [-1,1])add('H',s*.76,.295,0,0)
+ }else if(m===4){
+ add('N',0,-.36,0);for(let i=0;i<3;i++)add('H',.94*Math.sin(i*2*Math.PI/3),0,.94*Math.cos(i*2*Math.PI/3),0)
+ }else{
+ for(let i=0;i<6;i++){const t=i*Math.PI/3;add('C',1.4*Math.cos(t),1.4*Math.sin(t),0);edges.push([i,(i+1)%6])}
+ for(let i=0;i<6;i++)add('H',2.48*Math.cos(i*Math.PI/3),2.48*Math.sin(i*Math.PI/3),0,i)
  }
- ctx.fillStyle='#eaf3fa';ctx.fillRect(0,0,1400,840);
- ctx.fillStyle='#bccfdf';for(let x=20;x<1400;x+=40)for(let y=20;y<840;y+=40)ctx.fillRect(x,y,2,2);
- for(const {x,y,z,r,c,bond} of parts.sort((p,q)=>(p.z+p.r/k)-(q.z+q.r/k))){
- let g=ctx.createRadialGradient(x-r*.32,y-r*.42,0,x,y,r);
- g.addColorStop(0,c?'#8fcaff':'white');g.addColorStop(.55,c?'#2057bb':'#f4fbff');g.addColorStop(1,c?'#0a2156':'#89a6c3');
- ctx.fillStyle=bond?'#7290aa':g;ctx.beginPath();ctx.arc(x,y,r,0,Math.PI*2);ctx.fill()
+ const [name,formula,desc]=catalog[m];
+ $('name').textContent=name;$('formula').textContent=formula;$('description').textContent=desc;
+ $('counts').textContent=atoms.length+' atoms   ·   '+edges.length+' connections';
+ $('key').replaceChildren();
+ for(let e of new Set(atoms.map(a=>a.e))){
+ const el=document.createElement('span'),dot=document.createElement('i');dot.className=e;el.append(dot,elements[e][0]);$('key').append(el)
  }
- ctx.fillStyle='#153665';ctx.font='bold 32px monospace';ctx.fillText(model.value,45,65);
- ctx.font='24px monospace';ctx.fillText(atoms.length+' ATOMS   /   '+(atoms.length-1)+' BONDS',45,796);
+ $('hydrogen').checked=true;selected=-1;options();reset()
 }
-for(const input of [model,yaw,pitch,zoom])input.oninput=draw;
-canvas.onpointerdown=e=>{canvas.setPointerCapture(e.pointerId);let x=e.clientX,y=e.clientY;canvas.onpointermove=m=>{if(!canvas.hasPointerCapture(m.pointerId))return;yaw.value=(+yaw.value+m.clientX-x+540)%360-180;pitch.value=+pitch.value+m.clientY-y;x=m.clientX;y=m.clientY;draw()}};
-document.querySelector('#reset').onclick=()=>{model.selectedIndex=0;yaw.value=16;pitch.value=16;zoom.value=100;draw()};draw()
-</script><div class="more"><a href="index.html#projects">All projects</a><a href="viewer.html">3D lab</a><a href="consulting.html">Scientific consulting</a><a href="freelance.html">Freelance services</a></div></main><section class="contact-band" id="enquiries">
+const visible=a=>a.e!=='H'||$('hydrogen').checked;
+const symbol=i=>atoms[i].e+(i+1);
+function options(){
+ const sel=$('atom');sel.replaceChildren(new Option('Select an atom','-1'));
+ atoms.forEach((a,i)=>{if(visible(a))sel.add(new Option(symbol(i)+' · '+elements[a.e][0],i))});
+ inspect(-1)
+}
+function inspect(i){
+ selected=i;$('atom').value=String(i);
+ $('inspect').textContent=i<0?'Choose an atom to see its directly connected neighbors.':symbol(i)+' · '+elements[atoms[i].e][0]+' — connected to '+edges.filter(pair=>pair.includes(i)).map(([a,b])=>symbol(a===i?b:a)).join(', ')+'.'
+}
+let depth,bitmap;
+function render(exporting=false){
+ const W=canvas.width,H=canvas.height;
+ if(!W||!H)return;
+ const r=angle*rad,t=tilt*rad;
+ const points=atoms.map(({x,y,z,e},i)=>{
+ const u=z*Math.cos(r)-x*Math.sin(r);
+ return {e,i,x:x*Math.cos(r)+z*Math.sin(r),y:y*Math.cos(t)-u*Math.sin(t),z:y*Math.sin(t)+u*Math.cos(t),size:(mode===1?(e==='H'?.89:1.31):mode===2?.17:e==='H'?.31:.48)}
+ });
+ const extent=Math.max(...atoms.map(a=>Math.hypot(a.x,a.y,a.z)))+(mode===1?1:.4);
+ const k=Math.min(W*.445,H*.345)/extent*zoom;
+ projected=points.map(a=>({...a,x:W*.5+k*a.x,y:H*.52+k*a.y,z:k*a.z,R:k*a.size})).filter(visible);
+ if(!bitmap||bitmap.width!==W||bitmap.height!==H){bitmap=ctx.createImageData(W,H);depth=new Float32Array(W*H)}
+ const pixels=bitmap.data;pixels.fill(0);depth.fill(-Infinity);
+ function sphere(x,y,z,R,col){
+ const left=Math.max(0,Math.floor(x-R)),right=Math.min(W-1,Math.ceil(x+R)),bottom=Math.min(H-1,Math.ceil(y+R));
+ for(let j=Math.max(0,Math.floor(y-R));j<=bottom;j++){
+ const dy=(j-y)/R;
+ for(let i=left;i<=right;i++){
+ const dx=(i-x)/R,f=1-dx*dx-dy*dy;if(f<0)continue;
+ const n=Math.sqrt(f),d=z+n*R,id=j*W+i;if(depth[id]>=d)continue;depth[id]=d;
+ const l=.54+.55*Math.max(0,-.38*dx-.57*dy+.72*n),glint=145*Math.pow(Math.max(0,-.24*dx-.35*dy+.905*n),38);
+ const p=id*4;pixels[p]=col[1]*l+glint;pixels[p+1]=col[2]*l+glint;pixels[p+2]=col[3]*l+glint;pixels[p+3]=255
+ }
+ }
+ }
+ for(const a of projected)sphere(a.x,a.y,a.z,a.R,elements[a.e]);
+ if(mode!==1)for(const [i,j] of edges){
+ const a=projected.find(v=>v.i===i),b=projected.find(v=>v.i===j);if(!a||!b)continue;
+ for(let n=0;n<=28;n++){let q=n/28;sphere(a.x+(b.x-a.x)*q,a.y+(b.y-a.y)*q,a.z+(b.z-a.z)*q,k*(mode===2?.13:.096),mode===2?elements[q<.5?a.e:b.e]:[0,135,159,185])}
+ }
+ ctx.putImageData(bitmap,0,0);
+ const size=Math.max(13,Math.round(W/46));
+ ctx.font='bold '+size+'px Arial';ctx.textAlign='center';ctx.textBaseline='middle';
+ for(const a of projected){
+ if(a.i===selected){ctx.strokeStyle='#ec7900';ctx.lineWidth=4;ctx.beginPath();ctx.arc(a.x,a.y,a.R+5,0,Math.PI*2);ctx.stroke()}
+ if($('labels').checked||a.i===selected){ctx.strokeStyle='#fff';ctx.lineWidth=4;ctx.strokeText(symbol(a.i),a.x,a.y);ctx.fillStyle='#10294d';ctx.fillText(symbol(a.i),a.x,a.y)}
+ }
+ if(exporting){ctx.globalCompositeOperation='destination-over';ctx.fillStyle='#edf5fd';ctx.fillRect(0,0,W,H);ctx.globalCompositeOperation='source-over';ctx.fillStyle='#143060';ctx.textAlign='left';ctx.fillText($('name').textContent+' · '+$('formula').textContent+' · Idealized model',20,36)}
+ [angle,tilt,zoom*100].forEach((v,i)=>{sliders[i].value=Math.round(v);document.querySelectorAll('output')[i].value=Math.round(v)+(i===2?'%':'°')})
+}
+function resize(){const ratio=Math.min(2,devicePixelRatio,1200/canvas.clientWidth);canvas.width=Math.round(canvas.clientWidth*ratio);canvas.height=Math.round(canvas.clientHeight*ratio);render()}
+function rotate(dx,dy){angle=((angle+dx+540)%360)-180;tilt=Math.min(90,Math.max(-90,tilt+dy));render()}
+function magnify(delta){zoom=Math.max(.45,Math.min(1.85,zoom+delta));render()}
+function play(on){
+ playing=on;cancelAnimationFrame(frame);$('spin').textContent=on?'Ⅱ Pause':'▷ Rotate';$('spin').setAttribute('aria-pressed',String(on));
+ if(!on)return;last=performance.now();
+ function step(now){if(!playing)return;if(now-last>=33){rotate(Math.min(now-last,90)*.02,0);last=now}frame=requestAnimationFrame(step)}
+ frame=requestAnimationFrame(step)
+}
+function reset(){play(false);angle=$('model').selectedIndex===5?0:22;tilt=-14;zoom=1;inspect(-1);render()}
+catalog.forEach(([name,formula],i)=>$('model').add(new Option(name+' · '+formula,i)));
+$('model').onchange=e=>build(+e.target.value);
+$('atom').onchange=e=>{inspect(+e.target.value);render()};
+$('labels').onchange=()=>render();$('hydrogen').onchange=()=>{options();render()};
+$('spin').onclick=()=>play(!playing);$('reset').onclick=reset;
+$('minus').onclick=()=>magnify(-.1);$('plus').onclick=()=>magnify(.1);
+choices.forEach((el,i)=>el.onclick=()=>{mode=i;choices.forEach((b,j)=>b.setAttribute('aria-pressed',String(i===j)));render()});
+sliders.forEach(s=>s.oninput=()=>{play(false);angle=+sliders[0].value;tilt=+sliders[1].value;zoom=sliders[2].value/100;render()});
+let drag;
+canvas.onpointerdown=e=>{play(false);canvas.setPointerCapture(e.pointerId);drag=[e.clientX,e.clientY,0]};
+canvas.onpointermove=e=>{if(!drag||!canvas.hasPointerCapture(e.pointerId))return;const x=e.clientX-drag[0],y=e.clientY-drag[1];drag=[e.clientX,e.clientY,drag[2]+Math.hypot(x,y)];rotate(x*.55,-y*.55)};
+canvas.onpointerup=e=>{
+ if(drag&&drag[2]<5){
+ const box=canvas.getBoundingClientRect(),x=(e.clientX-box.left)*canvas.width/box.width,y=(e.clientY-box.top)*canvas.height/box.height;
+ let best=-Infinity,id=-1;
+ for(const a of projected){const z=a.z+Math.sqrt(a.R*a.R-(x-a.x)**2-(y-a.y)**2);if(z>best){best=z;id=a.i}}
+ inspect(id);render()
+ }drag=null
+};
+canvas.onpointercancel=()=>drag=null;
+canvas.onkeydown=e=>{const keys={ArrowLeft:[-5,0],ArrowRight:[5,0],ArrowUp:[0,5],ArrowDown:[0,-5]};if(keys[e.key]){e.preventDefault();play(false);rotate(...keys[e.key])}if(e.key==='+'||e.key==='=')magnify(.1);if(e.key==='-')magnify(-.1)};
+$('expand').hidden=!document.fullscreenEnabled;
+$('expand').onclick=()=>document.fullscreenElement?document.exitFullscreen():$('scene').requestFullscreen();
+$('save').onclick=()=>{render(true);const a=document.createElement('a');a.href=canvas.toDataURL('image/png');a.download=$('name').textContent+'.png';a.click();render()};
+build(0);new ResizeObserver(resize).observe(canvas)
+</script>
+<div class="more"><a href="index.html#projects">All projects</a><a href="viewer.html">3D lab</a><a href="consulting.html">Scientific consulting</a><a href="freelance.html">Freelance services</a></div></main><section class="contact-band" id="enquiries">
       <div class="shell contact-inner">
         <div>
           <div class="section-index">04 / Contact</div>
