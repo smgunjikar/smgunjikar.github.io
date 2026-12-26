@@ -171,9 +171,9 @@ select{border-radius:6px;border:1px solid #a0b5ca;background:white;padding:5px}
 <canvas width="1400" height="840" aria-label="Rotatable ball-and-stick model. Dark blue spheres represent carbon and pale spheres represent hydrogen. Use the sliders below to change the view."></canvas>
 <div class="tools">
 <label>Structure<select id="model"><option>Ethane · C₂H₆</option><option>Methane · CH₄</option></select></label>
-<label>Rotate<input type="range" id="yaw" min="-180" max="180" value="32"></label>
-<label>Tilt<input type="range" id="pitch" min="-90" max="90" value="-18"></label>
-<label>Zoom<input type="range" id="zoom" min="65" max="140" value="100"></label>
+<label>Rotate<input type="range" id="yaw" min="-180" max="180" value="16"></label>
+<label>Tilt<input type="range" id="pitch" min="-90" max="90" value="16"></label>
+<label>Zoom<input type="range" id="zoom" min="65" max="125" value="100"></label>
 <button id="reset">Reset</button></div></div>
 <p>Drag to rotate or use the sliders. Blue spheres represent carbon and white spheres represent hydrogen. This standalone demonstration uses idealized tetrahedral geometry and illustrative sizes. It is independent of MolArch.</p>
 <script>
@@ -188,7 +188,7 @@ function draw(){
  atoms.push(point);parts.push(point);
  if(parent!==undefined){
  const p=atoms[parent];
- for(let i=1;i<=60;i++){let u=i/60;parts.push({x:p.x+(point.x-p.x)*u,y:p.y+(point.y-p.y)*u,z:p.z+(point.z-p.z)*u,r:k*.09,bond:true})}
+ for(let i=0;i<=60;i++){let u=.26+.55*i/60;parts.push({x:p.x+(point.x-p.x)*u,y:p.y+(point.y-p.y)*u,z:p.z+(point.z-p.z)*u,r:k*.09,bond:true})}
  }
  }
  if(eth){add(-.71,0,0,true);add(.71,0,0,true,0)}
@@ -199,7 +199,7 @@ function draw(){
  }
  ctx.fillStyle='#eaf3fa';ctx.fillRect(0,0,1400,840);
  ctx.fillStyle='#bccfdf';for(let x=20;x<1400;x+=40)for(let y=20;y<840;y+=40)ctx.fillRect(x,y,2,2);
- for(const {x,y,z,r,c,bond} of parts.sort((p,q)=>p.z-q.z)){
+ for(const {x,y,z,r,c,bond} of parts.sort((p,q)=>(p.z+p.r/k)-(q.z+q.r/k))){
  let g=ctx.createRadialGradient(x-r*.32,y-r*.42,0,x,y,r);
  g.addColorStop(0,c?'#8fcaff':'white');g.addColorStop(.55,c?'#2057bb':'#f4fbff');g.addColorStop(1,c?'#0a2156':'#89a6c3');
  ctx.fillStyle=bond?'#7290aa':g;ctx.beginPath();ctx.arc(x,y,r,0,Math.PI*2);ctx.fill()
@@ -209,7 +209,7 @@ function draw(){
 }
 for(const input of [model,yaw,pitch,zoom])input.oninput=draw;
 canvas.onpointerdown=e=>{canvas.setPointerCapture(e.pointerId);let x=e.clientX,y=e.clientY;canvas.onpointermove=m=>{if(!canvas.hasPointerCapture(m.pointerId))return;yaw.value=(+yaw.value+m.clientX-x+540)%360-180;pitch.value=+pitch.value+m.clientY-y;x=m.clientX;y=m.clientY;draw()}};
-document.querySelector('#reset').onclick=()=>{model.selectedIndex=0;yaw.value=32;pitch.value=-18;zoom.value=100;draw()};draw()
+document.querySelector('#reset').onclick=()=>{model.selectedIndex=0;yaw.value=16;pitch.value=16;zoom.value=100;draw()};draw()
 </script><div class="more"><a href="index.html#projects">All projects</a><a href="viewer.html">3D lab</a><a href="consulting.html">Scientific consulting</a><a href="freelance.html">Freelance services</a></div></main><section class="contact-band" id="enquiries">
       <div class="shell contact-inner">
         <div>
