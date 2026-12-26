@@ -170,6 +170,33 @@ figure.paused svg>g:nth-of-type(2){animation-play-state:paused}
 button{padding:0 12px}
 summary{font-size:18px}
 }
+.feature{background:#edf5fb;border-block:1px solid var(--line)}
+.feature img,canvas{width:100%;height:auto;display:block;border-radius:16px;border:1px solid #c6d7e5}
+.feature p,.story p{margin:18px 0;max-width:65ch;font-size:18px}
+.story{max-width:1020px;padding:55px 0}
+.story h1{font-size:clamp(44px,6vw,78px)}
+.story h2{font-size:36px}
+.story article{padding:24px 0;border-top:1px solid var(--line)}
+.story a:not(.button),.more a,.study{color:var(--blue);font-weight:600;text-decoration:underline;text-underline-offset:5px}
+.more{display:flex;flex-wrap:wrap;gap:18px;margin-top:22px}
+.project-link:after{display:none}
+.study{position:relative}
+.project-bottom{gap:12px}
+.lab{margin:30px 0}
+canvas{touch-action:none;cursor:grab;max-width:780px;margin:auto}
+.tools{display:flex;gap:18px;align-items:center;flex-wrap:wrap;justify-content:center;padding:20px 0}
+.tools label{font-weight:600;font-size:14px}
+.tools input,select{display:block;min-height:38px;accent-color:#164dc4;font:inherit;color:var(--ink)}
+.tools input{width:124px}
+select{border-radius:6px;border:1px solid #a0b5ca;background:white;padding:5px}
+@media(max-width:600px){.tools{gap:10px}.tools input{width:110px}.tools label:first-child{width:100%}.tools select{width:100%}}
+.compare{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.compare figure{width:100%}
+.compare figcaption{margin-top:12px}
+.compare a:hover img{border-color:var(--blue)}
+@media(max-width:600px){.compare{grid-template-columns:1fr}.compare figure:nth-child(2){display:none}}
+.feature .about-grid{grid-template-columns:40% 56%}
+@media(max-width:950px){.feature .about-grid{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -182,7 +209,7 @@ summary{font-size:18px}
       </a>
       <nav class="nav-links" aria-label="Main navigation">
         <a href="#projects">Projects</a>
-        <a href="#services">Services</a><a href="#research">Research</a>
+        <a href="#services">Services</a><a href="viewer.html">3D Lab</a><a href="#research">Research</a>
         <a href="#about">About</a>
         <a class="nav-contact" href="#contact">Hire me ↓</a>
       </nav>
@@ -226,7 +253,7 @@ summary{font-size:18px}
             </div>
             <h3>MolArch</h3>
             <p>A Python research toolkit for molecular structure, protein–ligand interaction analysis and GMA, NMA and MIC visualization.</p>
-            <div class="project-bottom"><span class="project-type">Molecular visualization</span><a class="project-link" aria-label="View project on GitHub — MolArch" href="https://github.com/smgunjikar/MolArch" target="_blank" rel="noopener noreferrer">View project ↗</a></div>
+            <div class="project-bottom"><span class="project-type">Molecular visualization</span><a class="study" href="molarch.html" aria-label="Case study for MolArch">Case study →</a><a class="project-link" aria-label="View project on GitHub — MolArch" href="https://github.com/smgunjikar/MolArch" target="_blank" rel="noopener noreferrer">View project ↗</a></div>
           </article>
 
           <article class="project-card">
@@ -236,7 +263,7 @@ summary{font-size:18px}
             </div>
             <h3>BAINP</h3>
             <p>NeuroTwin and adaptive cognitive-intelligence research workflows, with an emphasis on assessment selection and AI reliability.</p>
-            <div class="project-bottom"><span class="project-type">Cognitive intelligence</span><a class="project-link" aria-label="View project on GitHub — BAINP" href="https://github.com/smgunjikar/BAINP" target="_blank" rel="noopener noreferrer">View project ↗</a></div>
+            <div class="project-bottom"><span class="project-type">Cognitive intelligence</span><a class="study" href="bainp.html" aria-label="Case study for BAINP">Case study →</a><a class="project-link" aria-label="View project on GitHub — BAINP" href="https://github.com/smgunjikar/BAINP" target="_blank" rel="noopener noreferrer">View project ↗</a></div>
           </article>
 
           <article class="project-card">
@@ -246,7 +273,7 @@ summary{font-size:18px}
             </div>
             <h3>MARIA</h3>
             <p>An autonomous data-execution security and self-healing project exploring sandboxing, safety contracts and controlled tool integration.</p>
-            <div class="project-bottom"><span class="project-type">AI systems & security</span><a class="project-link" aria-label="View project on GitHub — MARIA" href="https://github.com/smgunjikar/MARIA" target="_blank" rel="noopener noreferrer">View project ↗</a></div>
+            <div class="project-bottom"><span class="project-type">AI systems & security</span><a class="study" href="maria.html" aria-label="Case study for MARIA">Case study →</a><a class="project-link" aria-label="View project on GitHub — MARIA" href="https://github.com/smgunjikar/MARIA" target="_blank" rel="noopener noreferrer">View project ↗</a></div>
           </article>
 
           <article class="project-card">
@@ -256,13 +283,14 @@ summary{font-size:18px}
             </div>
             <h3>AlphaFold3 Decoded</h3>
             <p>An educational codebase exploring implementation concepts related to AlphaFold 3 and protein structure prediction.</p>
-            <div class="project-bottom"><span class="project-type">Computational biology</span><a class="project-link" aria-label="View project on GitHub — alphafold3" href="https://github.com/smgunjikar/alphafold3" target="_blank" rel="noopener noreferrer">View project ↗</a></div>
+            <div class="project-bottom"><span class="project-type">Computational biology</span><a class="study" href="alphafold3.html" aria-label="Case study for alphafold3">Case study →</a><a class="project-link" aria-label="View project on GitHub — alphafold3" href="https://github.com/smgunjikar/alphafold3" target="_blank" rel="noopener noreferrer">View project ↗</a></div>
           </article>
         </div>
       </div>
     </section>
 
-    <section class="section services" id="services"><div class="shell about-grid"><div><div class="section-index">Services</div><h2>How I can help</h2><p style="margin-top:20px">Choose a service to see what we could build together.</p></div><div><details open><summary><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M3 6l5-3 5 3v6l-5 3-5-3zM13 12l5-3 5 3v6l-5 3-5-3z"/></svg>Computational biology</summary><p>Explore molecular structures and protein–ligand interactions with Python tools. I can help turn your analysis steps into a repeatable workflow.<a href="https://github.com/smgunjikar/MolArch">Explore MolArch ↗</a></p></details><details ><summary><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M3 3v18h18M6 15l5-6 4 4 6-8M17 5h4v4"/></svg>Scientific visualization</summary><p>Make complex scientific data easier to inspect with interactive views of molecular geometry, motion and relationships.<a href="https://github.com/smgunjikar/MolArch">Explore MolArch ↗</a></p></details><details ><summary><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M7 6l-5 6 5 6M17 6l5 6-5 6M14 3l-4 18"/></svg>AI and research software</summary><p>Prototype a research tool, define checks for its outputs and document where human review is needed.<a href="https://github.com/smgunjikar/BAINP">Explore BAINP ↗</a></p></details></div></div></section><section class="section research-section" id="research">
+    <section class="section feature"><div class="shell about-grid"><div><div class="section-index">Interactive lab</div><h2>Explore molecules in 3D</h2><p>Rotate ethane and methane to compare the arrangement of atoms around carbon. These previews use the same code as the interactive demo.</p><a class="button button-primary" href="viewer.html">Open the 3D viewer →</a></div><div class="compare"><figure><a href="viewer.html"><img width="780" height="468" loading="lazy"  alt="Open the molecular viewer showing idealized ethane geometry"></a><figcaption>01 / Ethane</figcaption></figure><figure><a href="viewer.html"><img width="780" height="468" loading="lazy"  alt="Open the viewer to explore methane geometry"></a><figcaption>02 / Methane</figcaption></figure></div></div></section>
+<section class="section services" id="services"><div class="shell about-grid"><div><div class="section-index">Services</div><h2>How I can help</h2><p style="margin-top:20px">Choose a service to see what we could build together.</p><div class="more"><a href="consulting.html">Scientific consulting →</a><a href="freelance.html">Data analysis &amp; market research →</a></div></div><div><details open><summary><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M3 6l5-3 5 3v6l-5 3-5-3zM13 12l5-3 5 3v6l-5 3-5-3z"/></svg>Computational biology</summary><p>Explore molecular structures and protein–ligand interactions with Python tools. I can help turn your analysis steps into a repeatable workflow.<a href="https://github.com/smgunjikar/MolArch">Explore MolArch ↗</a></p></details><details ><summary><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M3 3v18h18M6 15l5-6 4 4 6-8M17 5h4v4"/></svg>Scientific visualization</summary><p>Make complex scientific data easier to inspect with interactive views of molecular geometry, motion and relationships.<a href="https://github.com/smgunjikar/MolArch">Explore MolArch ↗</a></p></details><details ><summary><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M7 6l-5 6 5 6M17 6l5 6-5 6M14 3l-4 18"/></svg>AI and research software</summary><p>Prototype a research tool, define checks for its outputs and document where human review is needed.<a href="https://github.com/smgunjikar/BAINP">Explore BAINP ↗</a></p></details></div></div></section><section class="section research-section" id="research">
       <div class="shell">
         <div class="section-index">02 / Areas of focus</div>
         <h2>Where science meets software</h2>
@@ -294,7 +322,7 @@ summary{font-size:18px}
       </div>
     </section>
 
-    <section class="contact-band" id="contact">
+    <section class="section feature"><div class="shell"><div class="section-index">Working together</div><h2>From brief to handoff</h2><div class="focus-grid"><article class="focus-item"><h3>01. Define</h3><p>Send your question, preferred format and deadline. A sample with sensitive details removed is enough to start.</p></article><article class="focus-item"><h3>02. Review</h3><p>We agree on scope and milestones, then review a small example together before proceeding.</p></article><article class="focus-item"><h3>03. Deliver</h3><p>Receive the agreed files with notes on assumptions, limitations and how to use the results.</p></article></div></div></section><section class="contact-band" id="contact">
       <div class="shell contact-inner">
         <div>
           <div class="section-index">04 / Contact</div>
@@ -361,5 +389,38 @@ motion.onclick=()=>{
  motion.textContent=paused?'▶':'Ⅱ';
  motion.setAttribute('aria-label',paused?'Play animation':'Pause animation');
 };
-</script></body>
+</script><script>(()=>{
+const canvas=document.createElement('canvas'),ctx=canvas.getContext('2d'),model={selectedIndex:0,value:'Ethane · C₂H₆'},yaw={value:16},pitch={value:16},zoom={value:120};canvas.width=1400;canvas.height=840;
+const rad=Math.PI/180;
+function draw(){
+ const eth=model.selectedIndex===0,a=yaw.value*rad,b=pitch.value*rad,k=zoom.value*1.52;
+ const atoms=[],parts=[];
+ function add(x,y,z,c,parent){
+ const t=z*Math.cos(a)-x*Math.sin(a);
+ const point={x:700+k*(x*Math.cos(a)+z*Math.sin(a)),y:420+k*(y*Math.cos(b)-t*Math.sin(b)),z:t*Math.cos(b)+y*Math.sin(b),r:k*(c?.45:.29),c};
+ atoms.push(point);parts.push(point);
+ if(parent!==undefined){
+ const p=atoms[parent];
+ for(let i=0;i<=60;i++){let u=.26+.55*i/60;parts.push({x:p.x+(point.x-p.x)*u,y:p.y+(point.y-p.y)*u,z:p.z+(point.z-p.z)*u,r:k*.09,bond:true})}
+ }
+ }
+ if(eth){add(-.71,0,0,true);add(.71,0,0,true,0)}
+ else{add(0,0,0,true);add(-1,0,0,false,0)}
+ for(let j=0;j<(eth?2:1);j++)for(let i=0;i<3;i++){
+ const s=eth&&!j?-1:1,t=(120*i+60*j)*rad;
+ add(s*((eth?.71:0)+1/3),Math.cos(t)*Math.sqrt(8)/3,Math.sin(t)*Math.sqrt(8)/3,false,j)
+ }
+ ctx.fillStyle='#eaf3fa';ctx.fillRect(0,0,1400,840);
+ ctx.fillStyle='#bccfdf';for(let x=20;x<1400;x+=40)for(let y=20;y<840;y+=40)ctx.fillRect(x,y,2,2);
+ for(const {x,y,z,r,c,bond} of parts.sort((p,q)=>(p.z+p.r/k)-(q.z+q.r/k))){
+ let g=ctx.createRadialGradient(x-r*.32,y-r*.42,0,x,y,r);
+ g.addColorStop(0,c?'#8fcaff':'white');g.addColorStop(.55,c?'#2057bb':'#f4fbff');g.addColorStop(1,c?'#0a2156':'#89a6c3');
+ ctx.fillStyle=bond?'#7290aa':g;ctx.beginPath();ctx.arc(x,y,r,0,Math.PI*2);ctx.fill()
+ }
+ ctx.fillStyle='#153665';ctx.font='bold 32px monospace';ctx.fillText(model.value,45,65);
+ ctx.font='24px monospace';ctx.fillText(atoms.length+' ATOMS   /   '+(atoms.length-1)+' BONDS',45,796);
+}
+
+document.querySelectorAll('.compare img').forEach((img,i)=>{model.selectedIndex=i;model.value=i?'Methane · CH₄':'Ethane · C₂H₆';draw();img.src=canvas.toDataURL('image/png')})
+})();</script></body>
 </html>
